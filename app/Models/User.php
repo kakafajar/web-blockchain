@@ -57,4 +57,13 @@ class User extends Authenticatable
     {
         return $this->hasMany(Karya::class);
     }
+
+    /**
+     * Relasi Eloquent: User hasMany PurchasedLicense.
+     * Mendapatkan semua pembelian lisensi yang dilakukan oleh user ini.
+     */
+    public function purchasedLicenses(): \Illuminate\Database\Eloquent\Relations\HasMany
+    {
+        return $this->hasMany(PurchasedLicense::class, 'buyer_id');
+    }
 }

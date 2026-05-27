@@ -15,13 +15,16 @@ class Karya extends Model
     protected $fillable = [
         'user_id',
         'judul',
+        'jenis_karya',
         'deskripsi',
         'file_hash',
+        'file_path',
         'ipfs_hash',
         'wallet_address',
         'tx_hash',
         'status',
         'klausul_lisensi',
+        'signature_image',
     ];
 
     /**
@@ -33,5 +36,14 @@ class Karya extends Model
     public function user(): BelongsTo
     {
         return $this->belongsTo(User::class);
+    }
+
+    /**
+     * Relasi Eloquent: Karya hasMany PurchasedLicense.
+     * Mendapatkan semua pembelian lisensi untuk karya ini.
+     */
+    public function purchasedLicenses(): \Illuminate\Database\Eloquent\Relations\HasMany
+    {
+        return $this->hasMany(PurchasedLicense::class);
     }
 }

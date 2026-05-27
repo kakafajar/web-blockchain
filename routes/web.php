@@ -22,6 +22,7 @@ Route::middleware(['auth'])->group(function () {
     // Minting Token HKI ke Blockchain
     Route::get('/karya/{id}/mint', [KaryaController::class, 'mint'])->name('karya.mint');
     Route::post('/karya/{id}/mint', [KaryaController::class, 'processMint'])->name('karya.process_mint');
+    Route::post('/karya/{id}/buy-license', [KaryaController::class, 'buyLicense'])->name('karya.buy_license');
 
     // Pengaturan Profile
     Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
